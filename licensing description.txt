@@ -1,0 +1,25 @@
+Third-Party Asset Sources and Licensing
+
+1. Poly Haven – CC0 1.0 Universal
+
+Poly Haven provides free 3D models, textures, materials, and HDRI environments. All assets published on the platform are licensed under CC0 1.0 Universal, allowing unrestricted personal and commercial use, modification, and redistribution without requiring attribution.
+
+Website: https://polyhaven.com/
+
+2. The Base Mesh Library – CC0
+
+The Base Mesh Library provides 3D base meshes that can be used as starting points for modelling, sculpting, and other 3D workflows. Its models are released under the CC0 license, allowing personal and commercial use, modification, and redistribution without mandatory attribution.
+
+Website: https://www.thebasemesh.com/
+
+3. Quixel Megascans – Fab Standard License
+
+Quixel Megascans provides photogrammetry-based 3D assets, materials, textures, and environmental resources. Following Epic Games' November 5, 2026 announcement, the full Megascans library is available for free through Fab.
+
+Assets acquired through Fab are governed by the Fab Standard License. This license permits personal and commercial use, including incorporation into games developed using Unity and Unreal Engine. Assets can be modified and distributed as part of finished projects, provided they are not redistributed or resold as standalone assets.
+
+Attribution is not mandatory under the Fab Standard License.
+
+Website: https://www.fab.com/
+
+Licensing terms: https://www.fab.com/eula

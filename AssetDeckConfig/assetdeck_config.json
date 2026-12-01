@@ -1,0 +1,10 @@
+{
+  "port": 8737,
+  "token": "8ec7913c02fbce2740913ed8f848f6fa60b2ee55d63f4e0b",
+  "libraryRoot": "E:\\ASSETDESK",
+  "importRoot": "Assets/AssetDeck",
+  "folderStructure": "perAsset",
+  "autoConnect": true,
+  "debug": false,
+  "connectorVersion": "0.3.6"
+}

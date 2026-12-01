@@ -1,0 +1,40 @@
+# Unity generated folders — never upload these
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+[Mm]emoryCaptures/
+[Rr]ecordings/
+
+# Unity crash reports
+sysinfo.txt
+*.stackdump
+
+# IDE and solution files, regenerated automatically
+.vs/
+.idea/
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.user
+*.userprefs
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Large binary files that should not be committed
+*.apk
+*.aab
+*.unitypackage
+
+# But DO NOT ignore these — Unity needs them
+!*.meta
+!*.asset
+!*.prefab
+!*.unity

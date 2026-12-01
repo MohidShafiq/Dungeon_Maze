@@ -1,0 +1,15 @@
+AssetDeck import log 2026-12-01 06:01:46Z
+connector    : 0.1.5
+asset        : 4 Point Shuriken (models)
+assetDir     : E:\ASSETDESK\thebasemesh\models\4-point-shuriken
+inputs on disk: 4 file(s)
+   4_point_shuriken.fbx
+   4_point_shuriken.glb
+   4_point_shuriken.obj
+   CREDITS.txt
+images on disk: 0
+result       : Imported model 4 Point Shuriken → Assets/AssetDeck/thebasemesh/models/4-point-shuriken/4_Point_Shuriken.glb (no image files found in 4-point-shuriken)
+material     : (n/a)
+in Assets/AssetDeck/thebasemesh/models/4-point-shuriken: 2 file(s)
+   4_Point_Shuriken.glb
+   4_Point_Shuriken.glb.meta

@@ -11,13 +11,12 @@ GameObject:
   - component: {fileID: 1087299335202199067}
   - component: {fileID: 4087306285596400062}
   - component: {fileID: 2260226610976337268}
-  - component: {fileID: 9107888894012349839}
   m_Layer: 0
   m_Name: Palisade_Spike_Tjlgagbfa_Mid (5)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 1
   m_IsActive: 1
 --- !u!4 &1087299335202199067
 Transform:
@@ -27,13 +26,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 314421089231867041}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.05, y: 0.01, z: 0.27}
+  m_LocalRotation: {x: 0.6532814, y: 0.27059788, z: 0.2705979, w: 0.6532817}
+  m_LocalPosition: {x: 0.25827125, y: 0.031085469, z: -0.03404239}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2523309472026764149}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_Father: {fileID: 8513639970003148432}
+  m_LocalEulerAnglesHint: {x: 0, y: -45, z: 0}
 --- !u!33 &4087306285596400062
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -91,20 +90,46 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &9107888894012349839
-MonoBehaviour:
+--- !u!1 &1195265602808934156
+GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 314421089231867041}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3f02ea7976a469b44b101702c461b7be, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpikeMovement
-  axis: {x: 0, y: 1, z: 0}
-  speed: 30
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8513639970003148432}
+  m_Layer: 0
+  m_Name: GameObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 1
+  m_IsActive: 1
+--- !u!4 &8513639970003148432
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1195265602808934156}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.5, y: -0.49999988, z: -0.5, w: 0.50000024}
+  m_LocalPosition: {x: 0.019739985, y: 0.04404068, z: 0.010269646}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1087299335202199067}
+  - {fileID: 5502727411592627028}
+  - {fileID: 662186786128662008}
+  - {fileID: 3459181203584098140}
+  - {fileID: 840922629633736164}
+  - {fileID: 5665722120289837622}
+  - {fileID: 6743330464716634237}
+  - {fileID: 8022768723752477899}
+  - {fileID: 4787679463009940193}
+  m_Father: {fileID: 2523309472026764149}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4272414486077818342
 GameObject:
   m_ObjectHideFlags: 0
@@ -116,13 +141,12 @@ GameObject:
   - component: {fileID: 3459181203584098140}
   - component: {fileID: 553557303993405689}
   - component: {fileID: 2326766881002316851}
-  - component: {fileID: 7405048656233636464}
   m_Layer: 0
   m_Name: Palisade_Spike_Tjlgagbfa_Mid (6)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 1
   m_IsActive: 1
 --- !u!4 &3459181203584098140
 Transform:
@@ -132,13 +156,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4272414486077818342}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.054465294, y: 0.010009766, z: -0.06}
+  m_LocalRotation: {x: 0.70710665, y: -0.00000014901158, z: -0.00000017881389, w: 0.7071069}
+  m_LocalPosition: {x: -0.07217647, y: 0.03716638, z: -0.034030918}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2523309472026764149}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_Father: {fileID: 8513639970003148432}
+  m_LocalEulerAnglesHint: {x: 0, y: -90, z: 0}
 --- !u!33 &553557303993405689
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -196,20 +220,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &7405048656233636464
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4272414486077818342}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3f02ea7976a469b44b101702c461b7be, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpikeMovement
-  axis: {x: 0, y: 1, z: 0}
-  speed: 30
 --- !u!1 &6259669199945294535
 GameObject:
   m_ObjectHideFlags: 0
@@ -221,13 +231,12 @@ GameObject:
   - component: {fileID: 6743330464716634237}
   - component: {fileID: 7654646850926819288}
   - component: {fileID: 5610978848525959954}
-  - component: {fileID: 8622475320919290456}
   m_Layer: 0
   m_Name: Palisade_Spike_Tjlgagbfa_Mid (7)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 1
   m_IsActive: 1
 --- !u!4 &6743330464716634237
 Transform:
@@ -237,13 +246,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6259669199945294535}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.05, y: 0.01, z: -0.37}
+  m_LocalRotation: {x: 0.6532814, y: 0.27059788, z: 0.2705979, w: 0.6532817}
+  m_LocalPosition: {x: -0.38172877, y: 0.031086028, z: -0.03404233}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2523309472026764149}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_Father: {fileID: 8513639970003148432}
+  m_LocalEulerAnglesHint: {x: 0, y: -45, z: 0}
 --- !u!33 &7654646850926819288
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -301,20 +310,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &8622475320919290456
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6259669199945294535}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3f02ea7976a469b44b101702c461b7be, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpikeMovement
-  axis: {x: 0, y: 1, z: 0}
-  speed: 30
 --- !u!1 &6373836406061383802
 GameObject:
   m_ObjectHideFlags: 0
@@ -326,13 +321,12 @@ GameObject:
   - component: {fileID: 662186786128662008}
   - component: {fileID: 6482039028741009779}
   - component: {fileID: 5590168152948463574}
-  - component: {fileID: 5808354870399877234}
   m_Layer: 0
   m_Name: Palisade_Spike_Tjlgagbfa_Mid (11)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 1
   m_IsActive: 1
 --- !u!4 &662186786128662008
 Transform:
@@ -342,12 +336,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6373836406061383802}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.05, y: 0.01, z: -0.54}
+  m_LocalRotation: {x: 0.5, y: 0.49999988, z: 0.5, w: 0.50000024}
+  m_LocalPosition: {x: -0.5502697, y: 0.030260295, z: -0.0340423}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2523309472026764149}
+  m_Father: {fileID: 8513639970003148432}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &6482039028741009779
 MeshFilter:
@@ -406,20 +400,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &5808354870399877234
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6373836406061383802}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3f02ea7976a469b44b101702c461b7be, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpikeMovement
-  axis: {x: 0, y: 1, z: 0}
-  speed: 30
 --- !u!1 &6405506203408097374
 GameObject:
   m_ObjectHideFlags: 0
@@ -429,7 +409,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2523309472026764149}
-  - component: {fileID: 7241953653630433453}
+  - component: {fileID: -1228787590501855150}
+  - component: {fileID: 7918777192491508549}
+  - component: {fileID: 1262602842672990263}
   m_Layer: 0
   m_Name: Spike
   m_TagString: Untagged
@@ -450,18 +432,35 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1087299335202199067}
-  - {fileID: 5502727411592627028}
-  - {fileID: 662186786128662008}
-  - {fileID: 3459181203584098140}
-  - {fileID: 840922629633736164}
-  - {fileID: 5665722120289837622}
-  - {fileID: 6743330464716634237}
-  - {fileID: 8022768723752477899}
-  - {fileID: 4787679463009940193}
+  - {fileID: 8513639970003148432}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 90}
---- !u!65 &7241953653630433453
+--- !u!114 &-1228787590501855150
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6405506203408097374}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e6cf5fe1920cb242b5301a876a100e7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TrapStuff
+  trapType: 2
+  boomVfx: {fileID: 0}
+  spinSpeed: 0
+  hammerDamage: 25
+  hammerBlood: 40
+  grinderDamage: 10
+  grinderBlood: 15
+  grinderHitInterval: 0.5
+  spikeDamage: 30
+  poisonAmount: 60
+  fireDamage: 10
+  fireHeat: 20
+  fireHitInterval: 0.5
+--- !u!65 &7918777192491508549
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -476,12 +475,26 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.28943145, y: 1, z: 1.3552841}
-  m_Center: {x: 0.019738026, y: 3.4934974e-17, z: -0.039476156}
+  m_Size: {x: 0.11533795, y: 1, z: 2.4837677}
+  m_Center: {x: 0.055991225, y: 1.9897184e-16, z: 0.0027992725}
+--- !u!114 &1262602842672990263
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6405506203408097374}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f02ea7976a469b44b101702c461b7be, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpikeMovement
+  axis: {x: 0, y: 1, z: 0}
+  speed: 60
 --- !u!1 &6557201097539034201
 GameObject:
   m_ObjectHideFlags: 0
@@ -493,13 +506,12 @@ GameObject:
   - component: {fileID: 8022768723752477899}
   - component: {fileID: 8279805468334875237}
   - component: {fileID: 6786881605084752110}
-  - component: {fileID: 5703529425377799808}
   m_Layer: 0
   m_Name: Palisade_Spike_Tjlgagbfa_Mid (10)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 1
   m_IsActive: 1
 --- !u!4 &8022768723752477899
 Transform:
@@ -509,12 +521,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6557201097539034201}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.05, y: 0.01, z: 0.56}
+  m_LocalRotation: {x: 0.5, y: 0.49999988, z: 0.5, w: 0.50000024}
+  m_LocalPosition: {x: 0.5497304, y: 0.03025978, z: -0.034042418}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2523309472026764149}
+  m_Father: {fileID: 8513639970003148432}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &8279805468334875237
 MeshFilter:
@@ -573,20 +585,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &5703529425377799808
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6557201097539034201}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3f02ea7976a469b44b101702c461b7be, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpikeMovement
-  axis: {x: 0, y: 1, z: 0}
-  speed: 30
 --- !u!1 &6805631728838596871
 GameObject:
   m_ObjectHideFlags: 0
@@ -598,13 +596,12 @@ GameObject:
   - component: {fileID: 840922629633736164}
   - component: {fileID: 6050496258793902162}
   - component: {fileID: 807450135060375489}
-  - component: {fileID: 4969169368345325306}
   m_Layer: 0
   m_Name: Palisade_Spike_Tjlgagbfa_Mid (9)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 1
   m_IsActive: 1
 --- !u!4 &840922629633736164
 Transform:
@@ -614,13 +611,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6805631728838596871}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.05, y: 0.01, z: 0.87}
+  m_LocalRotation: {x: 0.70710665, y: -0.000000059604623, z: -0.00000011920925, w: 0.7071069}
+  m_LocalPosition: {x: 0.8578212, y: 0.032697562, z: -0.034042478}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2523309472026764149}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_Father: {fileID: 8513639970003148432}
+  m_LocalEulerAnglesHint: {x: 0, y: -90, z: 0}
 --- !u!33 &6050496258793902162
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -678,20 +675,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &4969169368345325306
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6805631728838596871}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3f02ea7976a469b44b101702c461b7be, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpikeMovement
-  axis: {x: 0, y: 1, z: 0}
-  speed: 30
 --- !u!1 &7224120821792366501
 GameObject:
   m_ObjectHideFlags: 0
@@ -703,13 +686,12 @@ GameObject:
   - component: {fileID: 5665722120289837622}
   - component: {fileID: 7638848855570369693}
   - component: {fileID: 1928178668823246452}
-  - component: {fileID: 8496073070252419189}
   m_Layer: 0
   m_Name: Palisade_Spike_Tjlgagbfa_Mid (12)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 1
   m_IsActive: 1
 --- !u!4 &5665722120289837622
 Transform:
@@ -719,13 +701,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7224120821792366501}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.05, y: 0.01, z: -0.87}
+  m_LocalRotation: {x: 0.27059826, y: 0.6532813, z: 0.6532815, w: 0.27059823}
+  m_LocalPosition: {x: -0.8786552, y: 0.030710604, z: -0.0340423}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2523309472026764149}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_Father: {fileID: 8513639970003148432}
+  m_LocalEulerAnglesHint: {x: 0, y: 45, z: 0}
 --- !u!33 &7638848855570369693
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -783,20 +765,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &8496073070252419189
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7224120821792366501}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3f02ea7976a469b44b101702c461b7be, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpikeMovement
-  axis: {x: 0, y: 1, z: 0}
-  speed: 30
 --- !u!1 &7472690543683570237
 GameObject:
   m_ObjectHideFlags: 0
@@ -808,13 +776,12 @@ GameObject:
   - component: {fileID: 5502727411592627028}
   - component: {fileID: 5952186561415708072}
   - component: {fileID: 2206546050978597717}
-  - component: {fileID: 5500095368157037447}
   m_Layer: 0
   m_Name: Palisade_Spike_Tjlgagbfa_Mid (8)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 1
   m_IsActive: 1
 --- !u!4 &5502727411592627028
 Transform:
@@ -824,13 +791,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7472690543683570237}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.05, y: 0.01, z: 1.2}
+  m_LocalRotation: {x: 0.6532814, y: -0.270598, z: -0.27059817, w: 0.6532815}
+  m_LocalPosition: {x: 1.1886451, y: 0.03415591, z: -0.034042597}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2523309472026764149}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_Father: {fileID: 8513639970003148432}
+  m_LocalEulerAnglesHint: {x: 0, y: -135, z: 0}
 --- !u!33 &5952186561415708072
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -888,20 +855,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &5500095368157037447
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7472690543683570237}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3f02ea7976a469b44b101702c461b7be, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpikeMovement
-  axis: {x: 0, y: 1, z: 0}
-  speed: 30
 --- !u!1 &8268753486460999942
 GameObject:
   m_ObjectHideFlags: 0
@@ -913,13 +866,12 @@ GameObject:
   - component: {fileID: 4787679463009940193}
   - component: {fileID: 976812292400784068}
   - component: {fileID: 934869478488477010}
-  - component: {fileID: 1690159756941715952}
   m_Layer: 0
   m_Name: Palisade_Spike_Tjlgagbfa_Mid (13)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 1
   m_IsActive: 1
 --- !u!4 &4787679463009940193
 Transform:
@@ -929,13 +881,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8268753486460999942}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.05, y: 0.01, z: -1.18}
+  m_LocalRotation: {x: 0.2705981, y: 0.65328133, z: 0.6532815, w: 0.2705983}
+  m_LocalPosition: {x: -1.1886566, y: 0.030710418, z: -0.03404224}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2523309472026764149}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_Father: {fileID: 8513639970003148432}
+  m_LocalEulerAnglesHint: {x: 0, y: 45, z: 0}
 --- !u!33 &976812292400784068
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -993,17 +945,3 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &1690159756941715952
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8268753486460999942}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3f02ea7976a469b44b101702c461b7be, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpikeMovement
-  axis: {x: 0, y: 1, z: 0}
-  speed: 30

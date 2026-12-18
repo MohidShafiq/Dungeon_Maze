@@ -111,30 +111,108 @@ namespace AssetDeck
             return false;
         }
 
+        static DateTime _lastQueueCheck = DateTime.MinValue;
+
+        /// <summary>Directory where AssetDeck drops offline/direct transfer manifests.</summary>
+        public static string QueueDir
+        {
+            get
+            {
+                var root = Path.GetFullPath(Path.Combine(Application.dataPath, ".."));
+                return Path.Combine(Path.Combine(root, "AssetDeckConfig"), "queue");
+            }
+        }
+
+        /// <summary>
+        /// Process any manifests queued on disk in AssetDeckConfig/queue/*.json.
+        /// Works even when AssetDeck is closed and requires no network connection.
+        /// </summary>
+        public static int DrainDiskQueue()
+        {
+            if (Importer.Busy) return 0;
+            var dir = QueueDir;
+            if (!Directory.Exists(dir)) return 0;
+
+            string[] files;
+            try
+            {
+                files = Directory.GetFiles(dir, "*.json");
+            }
+            catch
+            {
+                return 0;
+            }
+            if (files == null || files.Length == 0) return 0;
+            Array.Sort(files, StringComparer.OrdinalIgnoreCase);
+
+            var processed = 0;
+            foreach (var file in files)
+            {
+                if (Importer.Busy) break;
+                string json = null;
+                try
+                {
+                    json = File.ReadAllText(file);
+                    // Remove the queue file BEFORE calling Importer.Import because
+                    // Import() calls AssetDatabase.Refresh(), which could re-enter.
+                    File.Delete(file);
+                }
+                catch
+                {
+                    continue;
+                }
+
+                if (string.IsNullOrEmpty(json)) continue;
+                try
+                {
+                    var m = JsonUtility.FromJson<Manifest>(json);
+                    if (m == null) continue;
+                    var msg = Importer.Import(m);
+                    LastStatus = msg;
+                    ShowToast(msg);
+                    processed++;
+                }
+                catch (Exception e)
+                {
+                    var msg = "Queued import failed: " + e.Message;
+                    LastStatus = msg;
+                    Debug.LogError("[AssetDeck] " + msg);
+                }
+            }
+            return processed;
+        }
+
         /* ------------------------------------------------------------ lifecycle */
+
+        static void EnsureHooked()
+        {
+            if (_hooked) return;
+            EditorApplication.update += Pump;
+            AssemblyReloadEvents.beforeAssemblyReload += Stop;
+            EditorApplication.quitting += Stop;
+            _hooked = true;
+        }
 
         public static void Start()
         {
-            if (!LoadConfig() && (Config == null || string.IsNullOrEmpty(Config.token)))
+            EnsureHooked();
+            LoadConfig();
+            DrainDiskQueue();
+
+            if (Config == null || string.IsNullOrEmpty(Config.token))
             {
-                Debug.LogWarning("[AssetDeck] " + LastError);
+                // Still keep Pump hooked so disk-queued transfers are processed
+                // automatically even without a live HTTP token.
                 return;
             }
 
             Stop();
+            EnsureHooked();
             _run = true;
             ConnectorLog("Starting bridge on 127.0.0.1:" + Config.port);
 
             _thread = new Thread(Loop) { IsBackground = true, Name = "AssetDeckBridge" };
             _thread.Start();
-
-            if (!_hooked)
-            {
-                EditorApplication.update += Pump;
-                AssemblyReloadEvents.beforeAssemblyReload += Stop;
-                EditorApplication.quitting += Stop;
-                _hooked = true;
-            }
 
             Hello();
         }
@@ -148,11 +226,24 @@ namespace AssetDeck
         /// <summary>Called on the main thread by EditorApplication.update.</summary>
         static void Pump()
         {
+            if ((DateTime.UtcNow - _lastQueueCheck).TotalMilliseconds >= 1500)
+            {
+                _lastQueueCheck = DateTime.UtcNow;
+                DrainDiskQueue();
+            }
+
             JobEnvelope.Job job;
             while (_pending.TryDequeue(out job))
             {
                 try
                 {
+                    if (job.type == "drain_queue")
+                    {
+                        var n = DrainDiskQueue();
+                        if (!string.IsNullOrEmpty(job.requestId))
+                            PostResult(job.requestId, true, "Processed " + n + " queued transfer(s)");
+                        continue;
+                    }
                     var msg = Importer.Import(job.manifest);
                     LastStatus = msg;
                     ConnectorLog(msg);
@@ -251,7 +342,7 @@ namespace AssetDeck
                 if (env != null && env.jobs != null)
                 {
                     foreach (var j in env.jobs)
-                        if (j != null && j.type == "import" && j.manifest != null)
+                        if (j != null && ((j.type == "import" && j.manifest != null) || j.type == "drain_queue"))
                             _pending.Enqueue(j);
                 }
             }
@@ -306,7 +397,7 @@ namespace AssetDeck
 
         public static string Version()
         {
-            return "0.1.5";
+            return "0.4.3";
         }
 
         public static string ProjectName()
@@ -337,12 +428,22 @@ namespace AssetDeck
         {
             // Never auto-start in batch mode (CI builds) — no server, no point.
             if (Application.isBatchMode) return;
-            if (!EditorPrefs.GetBool(AutoKey, true)) return;
             // A one-frame delay lets the AssetDatabase settle after a domain reload.
             EditorApplication.delayCall += () =>
             {
+                EnsureHooked();
+                DrainDiskQueue();
+                if (!EditorPrefs.GetBool(AutoKey, true)) return;
                 if (!_run) Start();
             };
+        }
+
+        [MenuItem(MenuRoot + "/Process queued transfers", false, 3)]
+        static void MenuProcessQueue()
+        {
+            var n = DrainDiskQueue();
+            LastStatus = n > 0 ? "Processed " + n + " queued transfer(s)" : "No queued transfers pending";
+            Debug.Log("[AssetDeck] " + LastStatus);
         }
 
         [MenuItem(MenuRoot + "/Connect", false, 1)]

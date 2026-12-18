@@ -157,6 +157,7 @@ namespace AssetDeck
                 case "lazytextures": return "lazytextures";
                 case "grab3d": return "grab3d";
                 case "threedassets": return "threedassets";
+                case "thebasemesh": return "thebasemesh";
                 case "fab": return "fab";
                 case "": return "unsorted";
                 default: return Sanitise(provider.ToLowerInvariant());
@@ -178,9 +179,49 @@ namespace AssetDeck
             }
         }
 
+        public static string ProjectRoot
+        {
+            get
+            {
+                try
+                {
+                    var dataPath = Application.dataPath;
+                    if (!string.IsNullOrEmpty(dataPath))
+                    {
+                        var norm = dataPath.Replace((char)92, (char)47).TrimEnd((char)47);
+                        if (norm.EndsWith("/Assets", StringComparison.OrdinalIgnoreCase))
+                            return norm.Substring(0, norm.Length - 7);
+                        var parent = Path.GetDirectoryName(dataPath);
+                        if (!string.IsNullOrEmpty(parent)) return parent;
+                    }
+                }
+                catch { }
+                return Directory.GetCurrentDirectory();
+            }
+        }
+
+        public static string ToAbsolute(string assetOrAbsPath)
+        {
+            if (string.IsNullOrEmpty(assetOrAbsPath)) return ProjectRoot;
+            var norm = assetOrAbsPath.Replace((char)92, (char)47);
+            if (norm.StartsWith("Assets/", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(norm, "Assets", StringComparison.OrdinalIgnoreCase))
+            {
+                return Path.GetFullPath(Path.Combine(ProjectRoot, norm));
+            }
+            if (Path.IsPathRooted(assetOrAbsPath))
+                return Path.GetFullPath(assetOrAbsPath);
+            return Path.GetFullPath(Path.Combine(ProjectRoot, norm));
+        }
+
         public static string EnsureFolder(string assetPath)
         {
             assetPath = assetPath.Replace('\\', '/');
+            try
+            {
+                Directory.CreateDirectory(ToAbsolute(assetPath));
+            }
+            catch { }
             if (AssetDatabase.IsValidFolder(assetPath)) return assetPath;
 
             var parts = assetPath.Split('/');
@@ -195,17 +236,122 @@ namespace AssetDeck
             return current;
         }
 
+        public static bool IsDirectoryEmpty(string dir)
+        {
+            try
+            {
+                if (!Directory.Exists(dir)) return true;
+                foreach (var f in Directory.GetFiles(dir))
+                {
+                    if (!f.EndsWith(".meta", StringComparison.OrdinalIgnoreCase) &&
+                        !f.EndsWith(".DS_Store", StringComparison.OrdinalIgnoreCase))
+                        return false;
+                }
+                foreach (var sub in Directory.GetDirectories(dir))
+                {
+                    if (!IsDirectoryEmpty(sub)) return false;
+                }
+                return true;
+            }
+            catch { return false; }
+        }
+
+        /// <summary>
+        /// Remove `assetFolder` and any empty parent `<type>` / `<provider>` folders
+        /// under `Catalog.Root` so a failed or skipped import never leaves an empty
+        /// folder named after the library in Unity.
+        /// </summary>
+        public static void CleanupEmptyFolders(string assetFolder)
+        {
+            try
+            {
+                var cur = (assetFolder ?? "").Replace('\\', '/').TrimEnd('/');
+                var root = Catalog.Root.Replace('\\', '/').TrimEnd('/');
+                while (!string.IsNullOrEmpty(cur) &&
+                       cur.StartsWith(root + "/", StringComparison.OrdinalIgnoreCase) &&
+                       !string.Equals(cur, root, StringComparison.OrdinalIgnoreCase))
+                {
+                    var abs = ToAbsolute(cur);
+                    if (!IsDirectoryEmpty(abs)) break;
+                    try { AssetDatabase.DeleteAsset(cur); } catch { }
+                    try { if (Directory.Exists(abs)) Directory.Delete(abs, true); } catch { }
+                    try { if (File.Exists(abs + ".meta")) File.Delete(abs + ".meta"); } catch { }
+                    var slash = cur.LastIndexOf('/');
+                    if (slash <= 0) break;
+                    cur = cur.Substring(0, slash);
+                }
+            }
+            catch { }
+        }
+
+        /// <summary>
+        /// Prune any empty `<provider>` / `<type>` / `<asset>` folders left under
+        /// `Assets/AssetDeck` by earlier failed imports.
+        /// </summary>
+        public static void PruneEmptyFoldersUnderRoot()
+        {
+            try
+            {
+                var rootAsset = Catalog.Root.Replace('\\', '/').TrimEnd('/');
+                var rootAbs = ToAbsolute(rootAsset);
+                if (!Directory.Exists(rootAbs)) return;
+                PruneEmptyRecursive(rootAbs, rootAsset, false);
+            }
+            catch { }
+        }
+
+        static bool PruneEmptyRecursive(string absDir, string assetDir, bool deleteSelfIfEmpty)
+        {
+            try
+            {
+                foreach (var sub in Directory.GetDirectories(absDir))
+                {
+                    var name = Path.GetFileName(sub);
+                    PruneEmptyRecursive(sub, assetDir + "/" + name, true);
+                }
+                if (deleteSelfIfEmpty && IsDirectoryEmpty(absDir))
+                {
+                    try { AssetDatabase.DeleteAsset(assetDir); } catch { }
+                    try { Directory.Delete(absDir, true); } catch { }
+                    try { if (File.Exists(absDir + ".meta")) File.Delete(absDir + ".meta"); } catch { }
+                    return true;
+                }
+            }
+            catch { }
+            return false;
+        }
+
         /// <summary>Unique asset path, so a second import never clobbers the first.</summary>
         public static string Unique(string folder, string name, string ext)
         {
             var candidate = folder + "/" + name + ext;
             var n = 1;
-            while (File.Exists(candidate) || AssetDatabase.LoadAssetAtPath<UnityEngine.Object>(candidate) != null)
+            while (File.Exists(ToAbsolute(candidate)) || AssetDatabase.LoadAssetAtPath<UnityEngine.Object>(candidate) != null)
             {
                 candidate = folder + "/" + name + "_" + n + ext;
                 n++;
             }
             return candidate;
+        }
+
+        /// <summary>
+        /// If `src` was already transferred directly into `folder` while the Unity
+        /// project was closed, reuse that exact asset path instead of creating a
+        /// duplicate `_1` copy.
+        /// </summary>
+        public static string TargetOrUnique(string src, string folder, string name, string ext)
+        {
+            var candidate = folder + "/" + name + ext;
+            if (!string.IsNullOrEmpty(src))
+            {
+                try
+                {
+                    if (string.Equals(ToAbsolute(src), ToAbsolute(candidate), StringComparison.OrdinalIgnoreCase))
+                        return candidate;
+                }
+                catch { }
+            }
+            return Unique(folder, name, ext);
         }
     }
 
@@ -259,7 +405,7 @@ namespace AssetDeck
             Notes.Clear();          // nor the previous asset's warnings
             // Set the source BEFORE any path is built: FolderFor groups by it.
             Catalog.Provider = m.provider;
-            var folder = Paths.EnsureFolder(Paths.FolderFor(m.type, m.id));
+            var folder = Paths.FolderFor(m.type, m.id);
 
             try
             {
@@ -287,6 +433,7 @@ namespace AssetDeck
             }
             catch (Exception err)
             {
+                Paths.CleanupEmptyFolders(folder);
                 // Record failures too — a log that only appears on success is
                 // useless precisely when it is needed.
                 try
@@ -309,6 +456,7 @@ namespace AssetDeck
             {
                 _busy = false;
                 Stage("finished");
+                Paths.PruneEmptyFoldersUnderRoot();
                 AssetDatabase.SaveAssets();
                 AssetDatabase.Refresh();
             }
@@ -321,7 +469,7 @@ namespace AssetDeck
             var src = FirstExisting(m.maps != null ? m.maps.hdri : null);
             if (src == null) throw new Exception("Manifest listed no .hdr/.exr file");
 
-            var dest = Paths.Unique(folder, Path.GetFileNameWithoutExtension(src), Path.GetExtension(src));
+            var dest = Paths.TargetOrUnique(src, folder, Path.GetFileNameWithoutExtension(src), Path.GetExtension(src));
             CopyInto(src, dest);
             ImportNewFiles(); // the importer does not exist until Unity imports the file
 
@@ -434,8 +582,21 @@ namespace AssetDeck
                           "but its material will be plain grey.");
             }
 
-            var dest = Paths.Unique(folder, Paths.Sanitise(m.name), ext);
+            var dest = Paths.TargetOrUnique(src, folder, Paths.Sanitise(m.name), ext);
             CopyInto(src, dest);
+
+            // Companion .mtl files for Wavefront .obj models
+            if (ext == ".obj")
+            {
+                foreach (var f in onDisk)
+                {
+                    if (f.EndsWith(".mtl", StringComparison.OrdinalIgnoreCase))
+                    {
+                        var mtlRel = Relative(m.assetDir ?? "", f).Replace('\\', '/');
+                        CopyInto(f, folder + "/" + mtlRel);
+                    }
+                }
+            }
 
             // The .gltf's companion buffer, and every image, mirroring the
             // folder layout so relative references inside the model still resolve.
@@ -446,17 +607,9 @@ namespace AssetDeck
             var mi = AssetImporter.GetAtPath(dest) as ModelImporter;
             if (mi != null)
             {
-                // FBX slots have no colour worth keeping, so imported materials are
-                // turned off and ours are applied. OBJ is the opposite: the .mtl
-                // carries a per-slot colour and metal/rough value for parts that
-                // have no textures at all (chrome rims, glass, trim), so those are
-                // kept and only the textured slots are overridden.
-                if (ext == ".fbx")
-                {
-                    Compat.DisableImportedMaterials(mi);
-                    Compat.ConfigureNormals(mi);
-                }
-                else if (ext == ".obj")
+                // Keep material slots enabled on both .fbx and .obj so
+                // RemapModelMaterials can discover and remap every slot identifier.
+                if (ext == ".fbx" || ext == ".obj")
                 {
                     Compat.ConfigureNormals(mi);
                 }
@@ -476,10 +629,6 @@ namespace AssetDeck
                 {
                     if (o is Mesh || o is GameObject) { hasMesh = true; break; }
                 }
-                // glTFast was present before the copy (checked above), so an empty
-                // result here means it has not finished resolving or the file uses
-                // an unsupported extension. Either way, importing nothing and
-                // reporting success is the one thing we must not do.
                 if (!hasMesh)
                 {
                     AssetDatabase.DeleteAsset(dest);
@@ -491,15 +640,14 @@ namespace AssetDeck
                 }
             }
 
-            // One material per texture set. A Grab3D car has a body set and a tyre
-            // set across 18 material slots; applying a single material to all of
-            // them overwrites every slot, which is why the model arrived flat.
+            // One material per texture set. A multi-material model gets per-slot
+            // materials; single-material models get the primary material.
             var bySet = BuildPerSetMaterials(m, maps, folder);
             var mat = BuildModelMaterial(m, maps, folder);
 
-            // Bake the material into the model asset first: this is what makes a
+            // Bake the material(s) into the model asset first: this is what makes a
             // dragged-in model arrive textured without any manual step.
-            var remapped = RemapModelMaterials(dest, mat);
+            var remapped = RemapModelMaterials(dest, bySet, mat);
             AssetDatabase.SaveAssets();
 
             var go = AssetDatabase.LoadAssetAtPath<GameObject>(dest);
@@ -510,6 +658,7 @@ namespace AssetDeck
                 if (instance != null)
                 {
                     placed = ApplyPerSlotMaterials(instance, bySet, mat);
+                    if (!placed && mat != null) placed = ApplyMaterial(instance, mat);
                     EditorUtility.SetDirty(instance);
                 }
                 Selection.activeObject = go;
@@ -545,7 +694,12 @@ namespace AssetDeck
                 foreach (var f in Directory.GetFiles(dir))
                 {
                     if (!f.EndsWith(".part", StringComparison.OrdinalIgnoreCase) &&
-                        !f.EndsWith("assetdeck.json", StringComparison.OrdinalIgnoreCase))
+                        !f.EndsWith(".meta", StringComparison.OrdinalIgnoreCase) &&
+                        !f.EndsWith(".mat", StringComparison.OrdinalIgnoreCase) &&
+                        !f.EndsWith(".prefab", StringComparison.OrdinalIgnoreCase) &&
+                        !f.EndsWith(".unity", StringComparison.OrdinalIgnoreCase) &&
+                        !f.EndsWith("assetdeck.json", StringComparison.OrdinalIgnoreCase) &&
+                        !f.EndsWith("assetdeck-manifest.json", StringComparison.OrdinalIgnoreCase))
                         outList.Add(f);
                 }
                 if (depth <= 0) return;
@@ -569,7 +723,10 @@ namespace AssetDeck
         /// </summary>
         static string PickModel(List<string> files, Manifest m)
         {
-            var order = new[] { ".gltf", ".glb", ".fbx", ".obj", ".usdc", ".usd", ".blend" };
+            var isGrab = m != null && string.Equals(m.provider, "grab3d", StringComparison.OrdinalIgnoreCase);
+            var order = isGrab
+                ? new[] { ".obj", ".gltf", ".glb", ".fbx", ".usdc", ".usd" }
+                : new[] { ".fbx", ".obj", ".gltf", ".glb", ".usdc", ".usd" };
             foreach (var ext in order)
             {
                 foreach (var f in files)
@@ -588,6 +745,15 @@ namespace AssetDeck
                    ext == ".tif" || ext == ".tiff" || ext == ".exr" || ext == ".hdr" || ext == ".psd";
         }
 
+        static readonly List<string> _lastCopiedModelTextures = new List<string>();
+
+        static bool IsPreviewImageName(string filePath)
+        {
+            var n = Path.GetFileNameWithoutExtension(filePath ?? "").ToLowerInvariant();
+            return n == "preview" || n == "thumb" || n == "thumbnail" || n == "icon" ||
+                   n.EndsWith("_preview") || n.EndsWith("_thumb");
+        }
+
         /// <summary>
         /// Copy the model's buffers and textures next to it, keeping relative
         /// layout so a .gltf's "textures/x.jpg" reference still resolves.
@@ -595,14 +761,27 @@ namespace AssetDeck
         static Dictionary<string, string> CopyModelTextures(
             List<string> onDisk, Manifest m, string folder, string modelExt)
         {
+            _lastCopiedModelTextures.Clear();
             var byRole = new Dictionary<string, string>();
-            var source = new List<string>();
-            foreach (var f in onDisk) if (IsImage(f)) source.Add(f);
+            var rawSource = new List<string>();
+            foreach (var f in onDisk) if (IsImage(f)) rawSource.Add(f);
+            foreach (var f in AllManifestFiles(m))
+            {
+                if (f != null && f.path != null && File.Exists(f.path) && IsImage(f.path))
+                {
+                    var dup = false;
+                    foreach (var ex in rawSource)
+                        if (string.Equals(Path.GetFileName(ex), Path.GetFileName(f.path), StringComparison.OrdinalIgnoreCase))
+                        { dup = true; break; }
+                    if (!dup) rawSource.Add(f.path);
+                }
+            }
 
-            // Fab assets can carry a dozen variants of every map. Copying all of them
-            // makes Unity reimport gigabytes and is the most likely reason the editor
-            // died mid-import. Keep the maps that actually build a material, and say
-            // so in the log rather than silently dropping things.
+            // Exclude thumbnail/preview icons when real texture maps are present.
+            var nonPreview = new List<string>();
+            foreach (var f in rawSource) if (!IsPreviewImageName(f)) nonPreview.Add(f);
+            var source = nonPreview.Count > 0 ? nonPreview : rawSource;
+
             if (source.Count > MaxMapsPerAsset)
             {
                 var keep = new List<string>();
@@ -612,7 +791,6 @@ namespace AssetDeck
                     var r = RoleFor(Path.GetFileName(f).ToLowerInvariant());
                     int n;
                     seenRoles.TryGetValue(r, out n);
-                    // two per role is enough (extra maps are usually alternates)
                     if (n >= 2) continue;
                     seenRoles[r] = n + 1;
                     keep.Add(f);
@@ -620,13 +798,6 @@ namespace AssetDeck
                 }
                 Stage("capped maps " + source.Count + " -> " + keep.Count);
                 source = keep;
-            }
-
-            // If nothing was found on disk (odd layouts), fall back to the manifest.
-            if (source.Count == 0)
-            {
-                foreach (var f in AllManifestFiles(m))
-                    if (f != null && f.path != null && File.Exists(f.path) && IsImage(f.path)) source.Add(f.path);
             }
 
             var baseDir = m.assetDir ?? "";
@@ -643,18 +814,36 @@ namespace AssetDeck
             foreach (var abs in source)
             {
                 var rel = Relative(baseDir, abs).Replace('\\', '/');
-                if (!rel.Contains("/")) rel = "textures/" + rel; // loose files get a textures folder
+                if (!rel.Contains("/") && modelExt != ".obj" && modelExt != ".gltf")
+                    rel = "textures/" + rel;
                 var target = folder + "/" + rel;
                 CopyInto(abs, target);
+                if (!_lastCopiedModelTextures.Contains(target))
+                    _lastCopiedModelTextures.Add(target);
 
                 var role = RoleFor(rel.ToLowerInvariant());
                 if (!byRole.ContainsKey(role)) byRole[role] = target;
             }
 
-            if (byRole.Count > 0)
+            // If no explicit albedo keyword was found (e.g. texture is named
+            // `<model_name>.png` or `<id>_2K.jpg`), promote the "other" image to
+            // "albedo" so the material receives its colour map even when a normal
+            // or roughness map is also present.
+            if (!byRole.ContainsKey("albedo") && byRole.ContainsKey("other"))
+            {
+                byRole["albedo"] = byRole["other"];
+            }
+
+            if (_lastCopiedModelTextures.Count > 0)
             {
                 ImportNewFiles();
-                foreach (var pair in byRole) ConfigureTexture(pair.Value, pair.Key);
+                foreach (var texPath in _lastCopiedModelTextures)
+                {
+                    var r = RoleOfPath(texPath);
+                    if (r == "other" && byRole.ContainsKey("albedo") && byRole["albedo"] == texPath)
+                        r = "albedo";
+                    ConfigureTexture(texPath, r);
+                }
             }
             return byRole;
         }
@@ -910,7 +1099,7 @@ namespace AssetDeck
                     " — the folder exists but holds no light profile.");
             }
 
-            var dest = Paths.Unique(folder, Paths.Sanitise(m.name), ".ies");
+            var dest = Paths.TargetOrUnique(ies, folder, Paths.Sanitise(m.name), ".ies");
             CopyInto(ies, dest);
             ImportNewFiles();
             var profile = AssetDatabase.LoadAssetAtPath<TextAsset>(dest);
@@ -989,8 +1178,11 @@ namespace AssetDeck
             var imported = new List<GameObject>();
             var levelNames = new List<string>();
             var maps = CopyModelTextures(Discover(m.assetDir), m, folder, ".fbx");
-            ImportNewFiles();
-            foreach (var pair in maps) ConfigureTexture(pair.Value, pair.Key);
+
+            // Build the shared material(s) once before importing the LOD meshes so
+            // all levels share the exact same material asset.
+            var bySet = BuildPerSetMaterials(m, maps, folder);
+            var mat = BuildModelMaterial(m, maps, folder);
 
             foreach (var lvl in levels)
             {
@@ -1001,19 +1193,26 @@ namespace AssetDeck
                     continue;
                 }
                 var ext = Path.GetExtension(lvl.path).ToLowerInvariant();
-                var dest = Paths.Unique(folder, Paths.Sanitise(m.name + "_LOD" + lvl.index), ext);
+                var dest = Paths.TargetOrUnique(lvl.path, folder, Paths.Sanitise(m.name + "_LOD" + lvl.index), ext);
                 CopyInto(lvl.path, dest);
                 ImportNewFiles();
 
-                // The model must have its own material, or the LOD levels will look
-                // different from each other as the camera moves.
-                var mat = BuildModelMaterial(m, maps, folder);
-                if (mat != null) RemapModelMaterials(dest, mat);
+                var mi = AssetImporter.GetAtPath(dest) as ModelImporter;
+                if (mi != null && (ext == ".fbx" || ext == ".obj"))
+                {
+                    Compat.ConfigureNormals(mi);
+                    mi.SaveAndReimport();
+                    ImportNewFiles();
+                }
+
+                if (mat != null || (bySet != null && bySet.Count > 0))
+                    RemapModelMaterials(dest, bySet, mat);
 
                 var go = AssetDatabase.LoadAssetAtPath<GameObject>(dest);
                 if (go == null) continue;
                 imported.Add(go);
-                levelNames.Add(lvl.level + " (" + lvl.index + ")");
+                var label = string.IsNullOrEmpty(lvl.level) ? ("LOD" + lvl.index) : lvl.level;
+                levelNames.Add(label + " (LOD" + imported.Count + ")");
             }
 
             if (imported.Count < 2)
@@ -1021,33 +1220,57 @@ namespace AssetDeck
 
             AssetDatabase.SaveAssets();
 
-            // Build the LODGroup. Thresholds are the usual 60/25/10 style split,
-            // computed for the number of levels present rather than hard-coded, so a
-            // two-level set is still sensible.
+            // Build the LODGroup. All child GameObjects MUST remain active
+            // (SetActive(true)) so Unity's LODGroup component can enable/cull
+            // each level's Renderers as camera distance changes.
             var host = new GameObject(Paths.Sanitise(m.name) + "_LODGroup");
             Undo.RegisterCreatedObjectUndo(host, "AssetDeck LOD set");
             var group = host.AddComponent<LODGroup>();
             var lods = new LOD[imported.Count];
 
-            var fraction = 1f;
-            var step = 1f / imported.Count;
             for (var i = 0; i < imported.Count; i++)
             {
-                fraction -= step;
-                if (fraction < 0.02f) fraction = 0.02f;
+                float screenHeight;
+                if (imported.Count == 2)
+                    screenHeight = (i == 0) ? 0.35f : 0.02f;
+                else if (imported.Count == 3)
+                    screenHeight = (i == 0) ? 0.50f : (i == 1 ? 0.18f : 0.02f);
+                else
+                    screenHeight = (i == imported.Count - 1) ? 0.02f : (float)Math.Max(0.04, Math.Pow(0.5, i + 1));
 
                 var instance = (GameObject)PrefabUtility.InstantiatePrefab(imported[i]);
                 if (instance == null) instance = UnityEngine.Object.Instantiate(imported[i]);
-                instance.name = levelNames[i];
+                instance.name = "LOD" + i + "_" + (levels[i].level ?? ("level" + i));
                 instance.transform.SetParent(host.transform, false);
-                // Only the closest level shows by default; the LODGroup drives the rest.
-                instance.SetActive(i == 0);
+                instance.transform.localPosition = Vector3.zero;
+                instance.transform.localScale = Vector3.one;
+                instance.SetActive(true);
+
+                var applied = ApplyPerSlotMaterials(instance, bySet, mat);
+                if (!applied && mat != null) ApplyMaterial(instance, mat);
 
                 var renderers = instance.GetComponentsInChildren<Renderer>(true);
-                lods[i] = new LOD(fraction, renderers);
+                lods[i] = new LOD(screenHeight, renderers);
             }
             group.SetLODs(lods);
             group.RecalculateBounds();
+
+            NormalizeAndPlaceOnGround(host);
+
+            // Save a ready-to-use Prefab asset in the destination folder so the
+            // user can drag the complete LODGroup from the Project window at any time.
+            try
+            {
+                var prefabPath = Paths.Unique(folder, Paths.Sanitise(m.name) + "_LODGroup", ".prefab");
+                var saveMethod = typeof(PrefabUtility).GetMethod(
+                    "SaveAsPrefabAsset",
+                    new[] { typeof(GameObject), typeof(string) });
+                if (saveMethod != null)
+                {
+                    saveMethod.Invoke(null, new object[] { host, prefabPath });
+                }
+            }
+            catch { }
 
             Selection.activeGameObject = host;
             EditorGUIUtility.PingObject(host);
@@ -1096,7 +1319,7 @@ namespace AssetDeck
                             {
                                 var modelPath = AssetDatabase.GUIDToAssetPath(guid2);
                                 if (!modelPath.ToLowerInvariant().EndsWith(ext)) continue;
-                                if (RemapModelMaterials(modelPath, mat))
+                                if (RemapModelMaterials(modelPath, null, mat))
                                 {
                                     fixedCount++;
                                     found = true;
@@ -1122,27 +1345,21 @@ namespace AssetDeck
                    + (skipped > 0 ? " (" + skipped + " skipped)" : "") + ".";
         }
 
-        /// <summary>
-        /// Point the imported model's own material slots at our material.
-        ///
-        /// Without this the material is created correctly but the model asset still
-        /// holds Unity's auto-generated "sofa_03" style materials, so dragging the
-        /// model in — or instantiating it later — gives the grey untextured look,
-        /// and the user has to assign the material by hand every time.
-        ///
-        /// ModelImporter.AddRemap is the documented way to do this. It is called
-        /// through reflection because the SourceAssetIdentifier overload has moved
-        /// between Unity versions, and a hard reference would break older editors.
-        /// </summary>
         static bool RemapModelMaterials(string modelPath, Material mat)
         {
-            if (mat == null || string.IsNullOrEmpty(modelPath)) return false;
+            return RemapModelMaterials(modelPath, null, mat);
+        }
+
+        static bool RemapModelMaterials(
+            string modelPath, Dictionary<string, Material> bySet, Material fallback)
+        {
+            if ((fallback == null && (bySet == null || bySet.Count == 0)) || string.IsNullOrEmpty(modelPath))
+                return false;
             try
             {
                 var importer = AssetImporter.GetAtPath(modelPath) as ModelImporter;
                 if (importer == null) return false;
 
-                // Which material slots does this model actually have?
                 var slots = new List<string>();
                 var all = AssetDatabase.LoadAllAssetsAtPath(modelPath);
                 if (all != null)
@@ -1155,9 +1372,6 @@ namespace AssetDeck
                 }
                 if (slots.Count == 0)
                 {
-                    // No embedded materials to remap (materials were not imported at
-                    // all); nothing to do here, the scene instance still gets the
-                    // material applied directly.
                     return false;
                 }
 
@@ -1174,8 +1388,10 @@ namespace AssetDeck
                 var changed = false;
                 foreach (var slot in slots)
                 {
+                    var targetMat = MaterialForSlot(bySet, slot) ?? fallback;
+                    if (targetMat == null) continue;
                     var identifier = ctor.Invoke(new object[] { typeof(Material), slot });
-                    addRemap.Invoke(importer, new[] { identifier, (object)mat });
+                    addRemap.Invoke(importer, new[] { identifier, (object)targetMat });
                     changed = true;
                 }
 
@@ -1188,16 +1404,24 @@ namespace AssetDeck
             }
             catch (Exception e)
             {
-                // Never fail the whole import over a cosmetic convenience.
                 Debug.LogWarning("[AssetDeck] Could not remap model materials: " + e.Message);
                 return false;
             }
         }
 
+        static bool HasBoundTexture(Material m)
+        {
+            if (m == null) return false;
+            foreach (var prop in new[] { "_BaseMap", "_MainTex", "_BaseColorMap", "_BumpMap", "_NormalMap" })
+            {
+                if (m.HasProperty(prop) && m.GetTexture(prop) != null) return true;
+            }
+            return false;
+        }
+
         /// <summary>
         /// Give each material slot the material for its own texture set, falling
-        /// back to <paramref name="fallback"/> when nothing matches. Returns true
-        /// only if at least one renderer actually received a material.
+        /// back to <paramref name="fallback"/> when a slot is untextured.
         /// </summary>
         static bool ApplyPerSlotMaterials(
             GameObject instance, Dictionary<string, Material> bySet, Material fallback)
@@ -1213,7 +1437,7 @@ namespace AssetDeck
                     var slots = r.sharedMaterials;
                     if (slots == null || slots.Length == 0)
                     {
-                        var only = fallback ?? MaterialForSlot(bySet, r.name);
+                        var only = MaterialForSlot(bySet, r.name) ?? fallback;
                         if (only == null) continue;
                         r.sharedMaterials = new[] { only };
                         any = true;
@@ -1224,9 +1448,13 @@ namespace AssetDeck
                     {
                         var slotName = slots[i] != null ? slots[i].name : "";
                         var match = MaterialForSlot(bySet, slotName);
-                        // A slot with no matching texture set keeps whatever it
-                        // already has — that is how chrome stays chrome instead of
-                        // becoming body paint.
+                        // A slot on a multi-set model with no matching texture set
+                        // keeps its own material (e.g. chrome/glass); on a single-set
+                        // model where the slot is Unity's untextured default, use fallback.
+                        if (slots[i] != null && !HasBoundTexture(slots[i]) && fallback != null && (bySet == null || bySet.Count <= 1))
+                        {
+                            slots[i] = null;
+                        }
                         next[i] = match ?? slots[i] ?? fallback;
                         if (next[i] != null) any = true;
                     }
@@ -1301,7 +1529,7 @@ namespace AssetDeck
                 {
                     if (taken >= 2) break; // one map per role, plus an alternate normal
                     var name = Paths.Sanitise(Path.GetFileNameWithoutExtension(src));
-                    var dest = Paths.Unique(folder, name, Path.GetExtension(src));
+                    var dest = Paths.TargetOrUnique(src, folder, name, Path.GetExtension(src));
                     CopyInto(src, dest);
                     if (!copied.ContainsKey(role)) copied[role] = dest; // first wins for binding
                     taken++;
@@ -1327,13 +1555,20 @@ namespace AssetDeck
 
                 var role = RoleFor(Path.GetFileName(abs).ToLowerInvariant());
                 var name = Paths.Sanitise(Path.GetFileNameWithoutExtension(abs));
-                var dest = Paths.Unique(folder, name, Path.GetExtension(abs));
+                var dest = Paths.TargetOrUnique(abs, folder, name, Path.GetExtension(abs));
                 CopyInto(abs, dest);
                 if (!copied.ContainsKey(role)) copied[role] = dest;
             }
 
             // Every map was copied above; Unity must import them before the
             // TextureImporters exist to configure, and before they can be loaded.
+            if (copied.Count == 0)
+            {
+                var fallbackModel = PickModel(Discover(m.assetDir), m);
+                if (fallbackModel != null) return ImportModel(m, folder);
+                throw new Exception("No texture maps found in " + (m.assetDir ?? "?") + ".");
+            }
+            Paths.EnsureFolder(folder);
             ImportNewFiles();
             foreach (var path in copied.Values) ConfigureTexture(path, RoleOfPath(path));
 
@@ -1389,13 +1624,16 @@ namespace AssetDeck
             var b = Path.GetFileNameWithoutExtension(path).ToLowerInvariant();
             var n = b.Replace("_", " ").Replace("-", " ").Replace(".", " ");
             var words = n.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
-            // Drop trailing words that name a channel rather than a part.
+            // Drop trailing words that name a channel, resolution, or LOD rather than a part.
             var stop = new[]
             {
                 "basecolor", "base", "color", "colour", "albedo", "diffuse", "diff",
-                "normal", "nor", "norgl", "normalgl", "nordx", "roughness", "rough",
-                "metallic", "metal", "metalness", "ao", "arm", "height", "disp",
+                "normal", "nor", "norgl", "normalgl", "nordx", "normaldx", "roughness", "rough",
+                "metallic", "metal", "metalness", "ao", "arm", "orm", "rma", "height", "disp",
                 "displacement", "opacity", "alpha", "mask", "pbr", "jpeg", "jpg", "png",
+                "tga", "tif", "tiff", "exr", "1k", "2k", "4k", "8k", "16k",
+                "lod0", "lod1", "lod2", "lod3", "lod4", "high", "mid", "medium", "low",
+                "preview", "thumb", "thumbnail", "bc", "col", "alb", "nrm", "rgh", "met", "occ",
             };
             var keep = new List<string>();
             foreach (var w in words)
@@ -1460,22 +1698,43 @@ namespace AssetDeck
             if (maps == null || maps.Count == 0) return result;
 
             var sets = new Dictionary<string, Dictionary<string, string>>();
-            foreach (var pair in maps)
+            var texList = _lastCopiedModelTextures.Count > 0
+                ? new List<string>(_lastCopiedModelTextures)
+                : new List<string>(maps.Values);
+
+            foreach (var texPath in texList)
             {
-                var set = SetFor(pair.Value);
+                if (string.IsNullOrEmpty(texPath)) continue;
+                var role = RoleOfPath(texPath);
+                if (role == "other") continue;
+                var set = SetFor(texPath);
                 Dictionary<string, string> bucket;
-                if (!sets.TryGetValue(set, out bucket)) { bucket = new Dictionary<string, string>(); sets[set] = bucket; }
-                if (!bucket.ContainsKey(pair.Key)) bucket[pair.Key] = pair.Value;
+                if (!sets.TryGetValue(set, out bucket))
+                {
+                    bucket = new Dictionary<string, string>();
+                    sets[set] = bucket;
+                }
+                if (!bucket.ContainsKey(role)) bucket[role] = texPath;
             }
 
-            var shared = DistinguishingTokens(new List<string>(sets.Keys));
-            foreach (var set in sets)
+            // Only build per-set materials when there are 2+ genuine texture sets
+            // that each have their own colour or normal map.
+            var validSets = new Dictionary<string, Dictionary<string, string>>();
+            foreach (var kv in sets)
+            {
+                if (kv.Value.ContainsKey("albedo") || kv.Value.ContainsKey("normal_gl") || kv.Value.ContainsKey("normal_dx"))
+                {
+                    validSets[kv.Key] = kv.Value;
+                }
+            }
+            if (validSets.Count <= 1) return result;
+
+            var shared = DistinguishingTokens(new List<string>(validSets.Keys));
+            foreach (var set in validSets)
             {
                 var key = WithoutTokens(set.Key, shared);
                 var fileName = "M_" + Paths.Sanitise(m.name) + (key == "" ? "" : "_" + Paths.Sanitise(key));
                 var path = Paths.Unique(folder, fileName, ".mat");
-                // Two sets can collapse onto the same stripped key; keep both
-                // materials rather than silently overwriting one.
                 var stored = result.ContainsKey(key) ? key + "_" + result.Count : key;
                 result[stored] = MaterialFor(m, set.Value, path);
             }
@@ -1661,16 +1920,115 @@ namespace AssetDeck
             _boundCount++;
         }
 
+        static bool TryGetCombinedBounds(GameObject root, out Bounds combined)
+        {
+            combined = new Bounds(Vector3.zero, Vector3.zero);
+            if (root == null) return false;
+            var renderers = root.GetComponentsInChildren<Renderer>(true);
+            if (renderers == null || renderers.Length == 0) return false;
+            var hasAny = false;
+            foreach (var r in renderers)
+            {
+                if (r == null) continue;
+                var b = r.bounds;
+                if (b.size.sqrMagnitude < 1e-10f) continue;
+                if (!hasAny)
+                {
+                    combined = b;
+                    hasAny = true;
+                }
+                else
+                {
+                    combined.Encapsulate(b);
+                }
+            }
+            return hasAny;
+        }
+
+        /// <summary>
+        /// Normalize extreme unit-scale mismatches (e.g. models exported in raw
+        /// millimeters or centimeters without FBX unit metadata, or double-scaled
+        /// 0.01x microscopic models) and rest the model's bottom (`bounds.min.y`)
+        /// cleanly on the y = 0 ground plane without overlapping existing objects.
+        /// </summary>
+        static void NormalizeAndPlaceOnGround(GameObject instance)
+        {
+            if (instance == null) return;
+            try
+            {
+                Bounds bounds;
+                if (!TryGetCombinedBounds(instance, out bounds)) return;
+
+                var maxDim = Mathf.Max(bounds.size.x, Mathf.Max(bounds.size.y, bounds.size.z));
+                if (maxDim > 0.0001f && maxDim < 0.025f)
+                {
+                    instance.transform.localScale = instance.transform.localScale * 100f;
+                    TryGetCombinedBounds(instance, out bounds);
+                }
+                else if (maxDim > 2500f)
+                {
+                    instance.transform.localScale = instance.transform.localScale * 0.001f;
+                    TryGetCombinedBounds(instance, out bounds);
+                }
+                else if (maxDim > 300f)
+                {
+                    instance.transform.localScale = instance.transform.localScale * 0.01f;
+                    TryGetCombinedBounds(instance, out bounds);
+                }
+
+                // Ground the bottom of the mesh (`bounds.min.y`) at y = 0 and
+                // center X/Z at a clear spot near the origin.
+                var targetX = 0f;
+                var targetZ = 0f;
+                var activeScene = UnityEditor.SceneManagement.EditorSceneManager.GetActiveScene();
+                if (activeScene.IsValid())
+                {
+                    var roots = activeScene.GetRootGameObjects();
+                    for (var attempt = 0; attempt < 16; attempt++)
+                    {
+                        var collision = false;
+                        foreach (var other in roots)
+                        {
+                            if (other == null || other == instance) continue;
+                            var lowerName = other.name.ToLowerInvariant();
+                            if (lowerName == "plane" || lowerName == "ground" || lowerName == "floor" || lowerName == "terrain")
+                                continue;
+                            if (other.GetComponent<Camera>() != null || other.GetComponent<Light>() != null)
+                                continue;
+                            Bounds ob;
+                            if (!TryGetCombinedBounds(other, out ob)) continue;
+                            if (ob.size.x > 150f || ob.size.z > 150f) continue; // ignore floor planes
+                            var minSepX = bounds.extents.x + ob.extents.x + 0.5f;
+                            var minSepZ = bounds.extents.z + ob.extents.z + 0.5f;
+                            if (Mathf.Abs(targetX - ob.center.x) < minSepX && Mathf.Abs(targetZ - ob.center.z) < minSepZ)
+                            {
+                                targetX = ob.max.x + bounds.extents.x + 0.8f;
+                                collision = true;
+                                break;
+                            }
+                        }
+                        if (!collision) break;
+                    }
+                }
+
+                var pos = instance.transform.position;
+                pos.x += (targetX - bounds.center.x);
+                pos.z += (targetZ - bounds.center.z);
+                pos.y -= bounds.min.y;
+                instance.transform.position = pos;
+            }
+            catch { }
+        }
+
         static GameObject PlaceInScene(GameObject prefabSource, string niceName)
         {
             try
             {
-                // Instantiate into the active scene at the pivot so it is visible
-                // instead of appearing at origin under an existing model.
                 var instance = (GameObject)PrefabUtility.InstantiatePrefab(prefabSource);
                 if (instance == null)
                     instance = UnityEngine.Object.Instantiate(prefabSource);
                 instance.name = niceName;
+                NormalizeAndPlaceOnGround(instance);
                 Undo.RegisterCreatedObjectUndo(instance, "AssetDeck Import " + niceName);
                 Selection.activeGameObject = instance;
                 EditorGUIUtility.PingObject(instance);
@@ -1701,7 +2059,16 @@ namespace AssetDeck
 
         static void CopyInto(string absSource, string assetDestPath)
         {
-            var absoluteDest = Path.GetFullPath(assetDestPath);
+            var normDest = (assetDestPath ?? "").Replace('\\', '/');
+            var slash = normDest.LastIndexOf('/');
+            if (slash > 0 && normDest.StartsWith("Assets/", StringComparison.OrdinalIgnoreCase))
+            {
+                Paths.EnsureFolder(normDest.Substring(0, slash));
+            }
+            var absoluteSource = Paths.ToAbsolute(absSource);
+            var absoluteDest = Paths.ToAbsolute(assetDestPath);
+            if (string.Equals(absoluteSource, absoluteDest, StringComparison.OrdinalIgnoreCase))
+                return;
             var dir = Path.GetDirectoryName(absoluteDest);
             if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
             File.Copy(absSource, absoluteDest, true);

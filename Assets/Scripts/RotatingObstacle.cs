@@ -13,7 +13,8 @@ public class RotatingObstacle : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        transform.Rotate(vect*speed*Time.deltaTime);
+        //, Space.World
+        transform.Rotate(vect*speed*Time.deltaTime, Space.World);
        
 
         

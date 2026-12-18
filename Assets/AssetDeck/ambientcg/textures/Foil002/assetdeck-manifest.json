@@ -1,0 +1,71 @@
+{
+  "schema": "assetdeck/1",
+  "provider": "ambientcg",
+  "id": "Foil002",
+  "name": "Foil 002",
+  "type": "textures",
+  "resolution": "2k",
+  "format": "jpg",
+  "assetDir": "E:\\unity 6.6\\unity 6  proj\\Maze\\Assets\\AssetDeck\\ambientcg\\textures\\Foil002",
+  "maps": {
+    "albedo": [
+      {
+        "path": "E:\\unity 6.6\\unity 6  proj\\Maze\\Assets\\AssetDeck\\ambientcg\\textures\\Foil002\\Foil002_2K-JPG_Color.jpg",
+        "rel": "Foil002_2K-JPG_Color.jpg"
+      }
+    ],
+    "normal_gl": [
+      {
+        "path": "E:\\unity 6.6\\unity 6  proj\\Maze\\Assets\\AssetDeck\\ambientcg\\textures\\Foil002\\Foil002_2K-JPG_NormalDX.jpg",
+        "rel": "Foil002_2K-JPG_NormalDX.jpg"
+      },
+      {
+        "path": "E:\\unity 6.6\\unity 6  proj\\Maze\\Assets\\AssetDeck\\ambientcg\\textures\\Foil002\\Foil002_2K-JPG_NormalGL.jpg",
+        "rel": "Foil002_2K-JPG_NormalGL.jpg"
+      }
+    ],
+    "normal_dx": [],
+    "roughness": [
+      {
+        "path": "E:\\unity 6.6\\unity 6  proj\\Maze\\Assets\\AssetDeck\\ambientcg\\textures\\Foil002\\Foil002_2K-JPG_Roughness.jpg",
+        "rel": "Foil002_2K-JPG_Roughness.jpg"
+      }
+    ],
+    "metal": [
+      {
+        "path": "E:\\unity 6.6\\unity 6  proj\\Maze\\Assets\\AssetDeck\\ambientcg\\textures\\Foil002\\Foil002_2K-JPG_Metalness.jpg",
+        "rel": "Foil002_2K-JPG_Metalness.jpg"
+      }
+    ],
+    "ao": [
+      {
+        "path": "E:\\unity 6.6\\unity 6  proj\\Maze\\Assets\\AssetDeck\\ambientcg\\textures\\Foil002\\Foil002_2K-JPG_AmbientOcclusion.jpg",
+        "rel": "Foil002_2K-JPG_AmbientOcclusion.jpg"
+      }
+    ],
+    "displacement": [
+      {
+        "path": "E:\\unity 6.6\\unity 6  proj\\Maze\\Assets\\AssetDeck\\ambientcg\\textures\\Foil002\\Foil002_2K-JPG_Displacement.jpg",
+        "rel": "Foil002_2K-JPG_Displacement.jpg"
+      }
+    ],
+    "opacity": [],
+    "hdri": [],
+    "model": [],
+    "ies": [],
+    "packed": [],
+    "other": [
+      {
+        "path": "E:\\unity 6.6\\unity 6  proj\\Maze\\Assets\\AssetDeck\\ambientcg\\textures\\Foil002\\Foil002.png",
+        "rel": "Foil002.png"
+      }
+    ]
+  },
+  "model": null,
+  "light": null,
+  "lod": null,
+  "engine": {
+    "target": "unity"
+  },
+  "createdAt": "2026-12-17T10:16:17.007Z"
+}

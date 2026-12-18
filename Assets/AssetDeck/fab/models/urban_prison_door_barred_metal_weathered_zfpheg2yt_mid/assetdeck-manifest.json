@@ -1,0 +1,85 @@
+{
+  "schema": "assetdeck/1",
+  "provider": "fab",
+  "id": "urban_prison_door_barred_metal_weathered_zfpheg2yt_mid",
+  "name": "Urban Prison Door Barred Metal Weathered Zfpheg2yt Mid",
+  "type": "models",
+  "resolution": "2k",
+  "format": "zip",
+  "assetDir": "E:\\unity 6.6\\unity 6  proj\\Maze\\Assets\\AssetDeck\\fab\\models\\urban_prison_door_barred_metal_weathered_zfpheg2yt_mid",
+  "maps": {
+    "albedo": [
+      {
+        "path": "E:\\unity 6.6\\unity 6  proj\\Maze\\Assets\\AssetDeck\\fab\\models\\urban_prison_door_barred_metal_weathered_zfpheg2yt_mid\\textures\\Urban_Prison_Door_Barred_Metal_Weathered_zfpheg2yt_Mid_2K_BaseColor.jpg",
+        "rel": "textures/Urban_Prison_Door_Barred_Metal_Weathered_zfpheg2yt_Mid_2K_BaseColor.jpg"
+      }
+    ],
+    "normal_gl": [
+      {
+        "path": "E:\\unity 6.6\\unity 6  proj\\Maze\\Assets\\AssetDeck\\fab\\models\\urban_prison_door_barred_metal_weathered_zfpheg2yt_mid\\textures\\Urban_Prison_Door_Barred_Metal_Weathered_zfpheg2yt_Mid_2K_Normal.jpg",
+        "rel": "textures/Urban_Prison_Door_Barred_Metal_Weathered_zfpheg2yt_Mid_2K_Normal.jpg"
+      }
+    ],
+    "normal_dx": [],
+    "roughness": [
+      {
+        "path": "E:\\unity 6.6\\unity 6  proj\\Maze\\Assets\\AssetDeck\\fab\\models\\urban_prison_door_barred_metal_weathered_zfpheg2yt_mid\\textures\\Urban_Prison_Door_Barred_Metal_Weathered_zfpheg2yt_Mid_2K_Roughness.jpg",
+        "rel": "textures/Urban_Prison_Door_Barred_Metal_Weathered_zfpheg2yt_Mid_2K_Roughness.jpg"
+      }
+    ],
+    "metal": [
+      {
+        "path": "E:\\unity 6.6\\unity 6  proj\\Maze\\Assets\\AssetDeck\\fab\\models\\urban_prison_door_barred_metal_weathered_zfpheg2yt_mid\\textures\\Urban_Prison_Door_Barred_Metal_Weathered_zfpheg2yt_Mid_2K_AO.jpg",
+        "rel": "textures/Urban_Prison_Door_Barred_Metal_Weathered_zfpheg2yt_Mid_2K_AO.jpg"
+      },
+      {
+        "path": "E:\\unity 6.6\\unity 6  proj\\Maze\\Assets\\AssetDeck\\fab\\models\\urban_prison_door_barred_metal_weathered_zfpheg2yt_mid\\textures\\Urban_Prison_Door_Barred_Metal_Weathered_zfpheg2yt_Mid_2K_Bump.jpg",
+        "rel": "textures/Urban_Prison_Door_Barred_Metal_Weathered_zfpheg2yt_Mid_2K_Bump.jpg"
+      },
+      {
+        "path": "E:\\unity 6.6\\unity 6  proj\\Maze\\Assets\\AssetDeck\\fab\\models\\urban_prison_door_barred_metal_weathered_zfpheg2yt_mid\\textures\\Urban_Prison_Door_Barred_Metal_Weathered_zfpheg2yt_Mid_2K_Cavity.jpg",
+        "rel": "textures/Urban_Prison_Door_Barred_Metal_Weathered_zfpheg2yt_Mid_2K_Cavity.jpg"
+      },
+      {
+        "path": "E:\\unity 6.6\\unity 6  proj\\Maze\\Assets\\AssetDeck\\fab\\models\\urban_prison_door_barred_metal_weathered_zfpheg2yt_mid\\textures\\Urban_Prison_Door_Barred_Metal_Weathered_zfpheg2yt_Mid_2K_Gloss.jpg",
+        "rel": "textures/Urban_Prison_Door_Barred_Metal_Weathered_zfpheg2yt_Mid_2K_Gloss.jpg"
+      },
+      {
+        "path": "E:\\unity 6.6\\unity 6  proj\\Maze\\Assets\\AssetDeck\\fab\\models\\urban_prison_door_barred_metal_weathered_zfpheg2yt_mid\\textures\\Urban_Prison_Door_Barred_Metal_Weathered_zfpheg2yt_Mid_2K_Metalness.jpg",
+        "rel": "textures/Urban_Prison_Door_Barred_Metal_Weathered_zfpheg2yt_Mid_2K_Metalness.jpg"
+      },
+      {
+        "path": "E:\\unity 6.6\\unity 6  proj\\Maze\\Assets\\AssetDeck\\fab\\models\\urban_prison_door_barred_metal_weathered_zfpheg2yt_mid\\textures\\Urban_Prison_Door_Barred_Metal_Weathered_zfpheg2yt_Mid_2K_Specular.jpg",
+        "rel": "textures/Urban_Prison_Door_Barred_Metal_Weathered_zfpheg2yt_Mid_2K_Specular.jpg"
+      }
+    ],
+    "ao": [],
+    "displacement": [],
+    "opacity": [],
+    "hdri": [],
+    "model": [
+      {
+        "path": "E:\\ASSETDESK\\fab downloads\\models\\urban_prison_door_barred_metal_weathered_zfpheg2yt_mid\\Urban_Prison_Door_Barred_Metal_Weathered_zfpheg2yt_Mid.fbx",
+        "rel": "Urban_Prison_Door_Barred_Metal_Weathered_zfpheg2yt_Mid.fbx"
+      }
+    ],
+    "ies": [],
+    "packed": [],
+    "other": [
+      {
+        "path": "E:\\ASSETDESK\\fab downloads\\models\\urban_prison_door_barred_metal_weathered_zfpheg2yt_mid\\zfpheg2yt.json",
+        "rel": "zfpheg2yt.json"
+      }
+    ]
+  },
+  "model": {
+    "path": "E:\\unity 6.6\\unity 6  proj\\Maze\\Assets\\AssetDeck\\fab\\models\\urban_prison_door_barred_metal_weathered_zfpheg2yt_mid\\Urban_Prison_Door_Barred_Metal_Weathered_Zfpheg2yt_Mid.fbx",
+    "rel": "Urban_Prison_Door_Barred_Metal_Weathered_Zfpheg2yt_Mid.fbx"
+  },
+  "light": null,
+  "lod": null,
+  "engine": {
+    "target": "unity"
+  },
+  "createdAt": "2026-12-17T10:49:52.342Z"
+}

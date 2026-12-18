@@ -167,9 +167,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -90
       objectReference: {fileID: 0}
+    - target: {fileID: -1635956391553816060, guid: a8e51f238720ba04581dbc26a41d8298, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: a8e51f238720ba04581dbc26a41d8298, type: 3}
       propertyPath: m_Name
       value: Industrial_Supplies_Beam_Wood_L_01_Vkbfadf_Low (5)
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: a8e51f238720ba04581dbc26a41d8298, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6967097549140483729, guid: a8e51f238720ba04581dbc26a41d8298, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -245,9 +253,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -194.01
       objectReference: {fileID: 0}
+    - target: {fileID: -1635956391553816060, guid: a8e51f238720ba04581dbc26a41d8298, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: a8e51f238720ba04581dbc26a41d8298, type: 3}
       propertyPath: m_Name
       value: Industrial_Supplies_Beam_Wood_L_01_Vkbfadf_Low (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: a8e51f238720ba04581dbc26a41d8298, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6967097549140483729, guid: a8e51f238720ba04581dbc26a41d8298, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -331,6 +347,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: War Hammer Axe Uh1pbcufa Low
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 7900438171673af41883cca42a7fa682, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -338,6 +358,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7900438171673af41883cca42a7fa682, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6477084415321685684}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7900438171673af41883cca42a7fa682, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2014133063524653832}
   m_SourcePrefab: {fileID: 100100000, guid: 7900438171673af41883cca42a7fa682, type: 3}
 --- !u!4 &2846493235674002092 stripped
 Transform:
@@ -364,12 +387,33 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.122687995, y: 0.14086297, z: 0.067832515}
-  m_Center: {x: 0.004869071, y: 0.19224185, z: -0.0010060637}
+  m_Size: {x: 0.056180347, y: 0.14801286, z: 0.067832515}
+  m_Center: {x: 0.05408438, y: 0.23156624, z: -0.0010060637}
+--- !u!114 &2014133063524653832
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3227697921903749142}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e6cf5fe1920cb242b5301a876a100e7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TrapStuff
+  trapType: 0
+  hammerDamage: 10
+  hammerBlood: 20
+  grinderBloodPerSecond: 30
+  spikeDamage: 30
+  poisonAmount: 60
+  heatPerSecond: 40
+  boomVfx: {fileID: 0}
+  spinSpeed: 0
 --- !u!1001 &2446921134872545130
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -418,9 +462,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -90
       objectReference: {fileID: 0}
+    - target: {fileID: -1635956391553816060, guid: a8e51f238720ba04581dbc26a41d8298, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: a8e51f238720ba04581dbc26a41d8298, type: 3}
       propertyPath: m_Name
       value: Industrial_Supplies_Beam_Wood_L_01_Vkbfadf_Low (6)
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: a8e51f238720ba04581dbc26a41d8298, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6967097549140483729, guid: a8e51f238720ba04581dbc26a41d8298, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -484,9 +536,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -90
       objectReference: {fileID: 0}
+    - target: {fileID: -1635956391553816060, guid: a8e51f238720ba04581dbc26a41d8298, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: a8e51f238720ba04581dbc26a41d8298, type: 3}
       propertyPath: m_Name
       value: Industrial_Supplies_Beam_Wood_L_01_Vkbfadf_Low (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: a8e51f238720ba04581dbc26a41d8298, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6967097549140483729, guid: a8e51f238720ba04581dbc26a41d8298, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -591,9 +651,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -90
       objectReference: {fileID: 0}
+    - target: {fileID: -1635956391553816060, guid: a8e51f238720ba04581dbc26a41d8298, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: a8e51f238720ba04581dbc26a41d8298, type: 3}
       propertyPath: m_Name
       value: Industrial_Supplies_Beam_Wood_L_01_Vkbfadf_Low (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: a8e51f238720ba04581dbc26a41d8298, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6967097549140483729, guid: a8e51f238720ba04581dbc26a41d8298, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -669,9 +737,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 194.01
       objectReference: {fileID: 0}
+    - target: {fileID: -1635956391553816060, guid: a8e51f238720ba04581dbc26a41d8298, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: a8e51f238720ba04581dbc26a41d8298, type: 3}
       propertyPath: m_Name
       value: Industrial_Supplies_Beam_Wood_L_01_Vkbfadf_Low (4)
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: a8e51f238720ba04581dbc26a41d8298, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6967097549140483729, guid: a8e51f238720ba04581dbc26a41d8298, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -735,9 +811,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -90
       objectReference: {fileID: 0}
+    - target: {fileID: -1635956391553816060, guid: a8e51f238720ba04581dbc26a41d8298, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: a8e51f238720ba04581dbc26a41d8298, type: 3}
       propertyPath: m_Name
       value: Industrial_Supplies_Beam_Wood_L_01_Vkbfadf_Low
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: a8e51f238720ba04581dbc26a41d8298, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6967097549140483729, guid: a8e51f238720ba04581dbc26a41d8298, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'

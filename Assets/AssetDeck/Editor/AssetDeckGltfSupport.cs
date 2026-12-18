@@ -41,7 +41,7 @@ namespace AssetDeck
 
         public static bool Available()
         {
-            if (_cached.HasValue) return _cached.Value;
+            if (_cached.HasValue && _cached.Value) return true;
             _cached = Probe();
             return _cached.Value;
         }

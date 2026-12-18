@@ -1,0 +1,49 @@
+{
+  "schema": "assetdeck/1",
+  "provider": "threedassets",
+  "id": "33447",
+  "name": "PDW, Fitted (Mega Weapon Pack)",
+  "type": "models",
+  "resolution": "2k",
+  "format": "glb",
+  "assetDir": "E:\\unity 6.6\\unity 6  proj\\Maze\\Assets\\AssetDeck\\threedassets\\models\\33447",
+  "maps": {
+    "albedo": [],
+    "normal_gl": [],
+    "normal_dx": [],
+    "roughness": [],
+    "metal": [],
+    "ao": [],
+    "displacement": [],
+    "opacity": [],
+    "hdri": [],
+    "model": [
+      {
+        "path": "E:\\ASSETDESK\\threedassets\\models\\33447\\33447-mega-weapon-pack-pdw-brace-loadout-30cbb270.glb",
+        "rel": "33447-mega-weapon-pack-pdw-brace-loadout-30cbb270.glb"
+      },
+      {
+        "path": "E:\\ASSETDESK\\threedassets\\models\\33447\\33447-mega-weapon-pack-pdw-brace-loadout-30cbb270.obj",
+        "rel": "33447-mega-weapon-pack-pdw-brace-loadout-30cbb270.obj"
+      }
+    ],
+    "ies": [],
+    "packed": [],
+    "other": [
+      {
+        "path": "E:\\ASSETDESK\\threedassets\\models\\33447\\33447-mega-weapon-pack-pdw-brace-loadout-30cbb270.mtl",
+        "rel": "33447-mega-weapon-pack-pdw-brace-loadout-30cbb270.mtl"
+      }
+    ]
+  },
+  "model": {
+    "path": "E:\\unity 6.6\\unity 6  proj\\Maze\\Assets\\AssetDeck\\threedassets\\models\\33447\\PDW,_Fitted_(Mega_Weapon_Pack).obj",
+    "rel": "PDW,_Fitted_(Mega_Weapon_Pack).obj"
+  },
+  "light": null,
+  "lod": null,
+  "engine": {
+    "target": "unity"
+  },
+  "createdAt": "2026-12-17T06:43:43.059Z"
+}

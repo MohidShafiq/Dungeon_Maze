@@ -14,7 +14,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 1
   m_IsActive: 1
 --- !u!4 &-8679921383154817045
 Transform:
@@ -48,7 +48,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 1
   m_IsActive: 1
 --- !u!4 &-2484921068739079471
 Transform:
@@ -140,7 +140,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 1
   m_IsActive: 1
 --- !u!4 &8512144385049045862
 Transform:
@@ -332,6 +332,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 5911b00af21848344a3b80660264eb36, type: 3}
       propertyPath: m_Name
       value: ShurikanHolder
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5911b00af21848344a3b80660264eb36, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7202271454713460447, guid: 5911b00af21848344a3b80660264eb36, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'

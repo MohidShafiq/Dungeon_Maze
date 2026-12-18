@@ -1,15 +1,29 @@
-AssetDeck import log 2026-12-01 06:01:46Z
-connector    : 0.1.5
-asset        : 4 Point Shuriken (models)
-assetDir     : E:\ASSETDESK\thebasemesh\models\4-point-shuriken
-inputs on disk: 4 file(s)
-   4_point_shuriken.fbx
-   4_point_shuriken.glb
-   4_point_shuriken.obj
-   CREDITS.txt
-images on disk: 0
-result       : Imported model 4 Point Shuriken → Assets/AssetDeck/thebasemesh/models/4-point-shuriken/4_Point_Shuriken.glb (no image files found in 4-point-shuriken)
-material     : (n/a)
-in Assets/AssetDeck/thebasemesh/models/4-point-shuriken: 2 file(s)
-   4_Point_Shuriken.glb
-   4_Point_Shuriken.glb.meta
+AssetDeck import log 2026-12-17 15:50:00Z
+connector    : 0.4.3
+asset        : Urban Prison Door Barred Metal Weathered Zfpheg2yt Mid (models)
+assetDir     : E:\unity 6.6\unity 6  proj\Maze\Assets\AssetDeck\fab\models\urban_prison_door_barred_metal_weathered_zfpheg2yt_mid
+inputs on disk: 10 file(s)
+   Urban_Prison_Door_Barred_Metal_Weathered_Zfpheg2yt_Mid.fbx
+   textures\Urban_Prison_Door_Barred_Metal_Weathered_zfpheg2yt_Mid_2K_AO.jpg
+   textures\Urban_Prison_Door_Barred_Metal_Weathered_zfpheg2yt_Mid_2K_BaseColor.jpg
+   textures\Urban_Prison_Door_Barred_Metal_Weathered_zfpheg2yt_Mid_2K_Bump.jpg
+   textures\Urban_Prison_Door_Barred_Metal_Weathered_zfpheg2yt_Mid_2K_Cavity.jpg
+   textures\Urban_Prison_Door_Barred_Metal_Weathered_zfpheg2yt_Mid_2K_Gloss.jpg
+   textures\Urban_Prison_Door_Barred_Metal_Weathered_zfpheg2yt_Mid_2K_Metalness.jpg
+   textures\Urban_Prison_Door_Barred_Metal_Weathered_zfpheg2yt_Mid_2K_Normal.jpg
+   textures\Urban_Prison_Door_Barred_Metal_Weathered_zfpheg2yt_Mid_2K_Roughness.jpg
+   textures\Urban_Prison_Door_Barred_Metal_Weathered_zfpheg2yt_Mid_2K_Specular.jpg
+images on disk: 9
+result       : Imported model Urban Prison Door Barred Metal Weathered Zfpheg2yt Mid → Assets/AssetDeck/fab/models/urban_prison_door_barred_metal_weathered_zfpheg2yt_mid/Urban_Prison_Door_Barred_Metal_Weathered_Zfpheg2yt_Mid.fbx with material M_Urban_Prison_Door_Barred_Metal_Weathered_Zfpheg2yt_Mid (3/4 map(s) bound), baked into the model
+material     : 3/4 map(s) bound
+in Assets/AssetDeck/fab/models/urban_prison_door_barred_metal_weathered_zfpheg2yt_mid: 10 file(s)
+   Urban_Prison_Door_Barred_Metal_Weathered_Zfpheg2yt_Mid.fbx
+   Urban_Prison_Door_Barred_Metal_Weathered_zfpheg2yt_Mid_2K_AO.jpg
+   Urban_Prison_Door_Barred_Metal_Weathered_zfpheg2yt_Mid_2K_BaseColor.jpg
+   Urban_Prison_Door_Barred_Metal_Weathered_zfpheg2yt_Mid_2K_Bump.jpg
+   Urban_Prison_Door_Barred_Metal_Weathered_zfpheg2yt_Mid_2K_Cavity.jpg
+   Urban_Prison_Door_Barred_Metal_Weathered_zfpheg2yt_Mid_2K_Gloss.jpg
+   Urban_Prison_Door_Barred_Metal_Weathered_zfpheg2yt_Mid_2K_Metalness.jpg
+   Urban_Prison_Door_Barred_Metal_Weathered_zfpheg2yt_Mid_2K_Normal.jpg
+   Urban_Prison_Door_Barred_Metal_Weathered_zfpheg2yt_Mid_2K_Roughness.jpg
+   Urban_Prison_Door_Barred_Metal_Weathered_zfpheg2yt_Mid_2K_Specular.jpg

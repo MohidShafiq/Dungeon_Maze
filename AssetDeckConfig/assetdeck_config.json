@@ -2,9 +2,10 @@
   "port": 8737,
   "token": "8ec7913c02fbce2740913ed8f848f6fa60b2ee55d63f4e0b",
   "libraryRoot": "E:\\ASSETDESK",
+  "unityProjectsRoot": "E:\\unity 6.6\\unity 6  proj",
   "importRoot": "Assets/AssetDeck",
   "folderStructure": "perAsset",
   "autoConnect": true,
   "debug": false,
-  "connectorVersion": "0.3.6"
+  "connectorVersion": "0.4.3"
 }

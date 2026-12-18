@@ -13,8 +13,10 @@ public class Projectile : MonoBehaviour
         
 
        GameObject fire= Instantiate(ArrowGameObject, ProjectLocation.transform.position, ProjectLocation.transform.rotation);
-       
+       print("fired");
        Destroy(fire,3f);
 
     }
+
+   
 }

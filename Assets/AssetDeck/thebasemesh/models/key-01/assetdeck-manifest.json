@@ -1,0 +1,48 @@
+{
+  "schema": "assetdeck/1",
+  "provider": "thebasemesh",
+  "id": "key-01",
+  "name": "Key 01",
+  "type": "models",
+  "resolution": "2k",
+  "format": "",
+  "assetDir": "E:\\unity 6.6\\unity 6  proj\\Maze\\Assets\\AssetDeck\\thebasemesh\\models\\key-01",
+  "maps": {
+    "albedo": [],
+    "normal_gl": [],
+    "normal_dx": [],
+    "roughness": [],
+    "metal": [],
+    "ao": [],
+    "displacement": [],
+    "opacity": [],
+    "hdri": [],
+    "model": [
+      {
+        "path": "E:\\ASSETDESK\\thebasemesh\\models\\key-01\\key_01.fbx",
+        "rel": "key_01.fbx"
+      },
+      {
+        "path": "E:\\ASSETDESK\\thebasemesh\\models\\key-01\\key_01.glb",
+        "rel": "key_01.glb"
+      },
+      {
+        "path": "E:\\ASSETDESK\\thebasemesh\\models\\key-01\\key_01.obj",
+        "rel": "key_01.obj"
+      }
+    ],
+    "ies": [],
+    "packed": [],
+    "other": []
+  },
+  "model": {
+    "path": "E:\\unity 6.6\\unity 6  proj\\Maze\\Assets\\AssetDeck\\thebasemesh\\models\\key-01\\Key_01.fbx",
+    "rel": "Key_01.fbx"
+  },
+  "light": null,
+  "lod": null,
+  "engine": {
+    "target": "unity"
+  },
+  "createdAt": "2026-12-17T10:11:38.571Z"
+}

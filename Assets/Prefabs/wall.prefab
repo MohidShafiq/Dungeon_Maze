@@ -116,6 +116,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Castle_Wall_Sbfw6_Mid
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2efd4884ef49e834ea4dfa6d0dc5a628, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -181,6 +185,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 458e5c11a66504d4181ceb3e01fd38e1, type: 3}
       propertyPath: m_Name
       value: Castle_Wall_Sbfwh_Mid
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 458e5c11a66504d4181ceb3e01fd38e1, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -255,6 +263,18 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 36505663c7e8ee743995a3e25bc09370, type: 3}
       propertyPath: m_Name
       value: Modular_Gate_Pillars_Xe2kdjodw_Mid
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 36505663c7e8ee743995a3e25bc09370, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2284116813707750270, guid: 36505663c7e8ee743995a3e25bc09370, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2532125269116576354, guid: 36505663c7e8ee743995a3e25bc09370, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3824924167006968577, guid: 36505663c7e8ee743995a3e25bc09370, type: 3}
       propertyPath: m_LocalPosition.y

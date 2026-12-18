@@ -1,0 +1,48 @@
+{
+  "schema": "assetdeck/1",
+  "provider": "thebasemesh",
+  "id": "ornate-key",
+  "name": "Ornate Key",
+  "type": "models",
+  "resolution": "2k",
+  "format": "",
+  "assetDir": "E:\\unity 6.6\\unity 6  proj\\Maze\\Assets\\AssetDeck\\thebasemesh\\models\\ornate-key",
+  "maps": {
+    "albedo": [],
+    "normal_gl": [],
+    "normal_dx": [],
+    "roughness": [],
+    "metal": [],
+    "ao": [],
+    "displacement": [],
+    "opacity": [],
+    "hdri": [],
+    "model": [
+      {
+        "path": "E:\\ASSETDESK\\thebasemesh\\models\\ornate-key\\ornate_key.fbx",
+        "rel": "ornate_key.fbx"
+      },
+      {
+        "path": "E:\\ASSETDESK\\thebasemesh\\models\\ornate-key\\ornate_key.glb",
+        "rel": "ornate_key.glb"
+      },
+      {
+        "path": "E:\\ASSETDESK\\thebasemesh\\models\\ornate-key\\ornate_key.obj",
+        "rel": "ornate_key.obj"
+      }
+    ],
+    "ies": [],
+    "packed": [],
+    "other": []
+  },
+  "model": {
+    "path": "E:\\unity 6.6\\unity 6  proj\\Maze\\Assets\\AssetDeck\\thebasemesh\\models\\ornate-key\\Ornate_Key.fbx",
+    "rel": "Ornate_Key.fbx"
+  },
+  "light": null,
+  "lod": null,
+  "engine": {
+    "target": "unity"
+  },
+  "createdAt": "2026-12-17T10:11:34.029Z"
+}
